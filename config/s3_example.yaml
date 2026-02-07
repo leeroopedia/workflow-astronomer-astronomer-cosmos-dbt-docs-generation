@@ -1,0 +1,21 @@
+# AWS S3 Documentation Upload Configuration
+#
+# Example configuration for uploading dbt docs to Amazon S3.
+
+dbt_project_dir: /usr/local/airflow/dbt/jaffle_shop
+profile_name: default
+target_name: dev
+conn_id: postgres_default
+
+cloud_provider: s3
+storage_conn_id: aws_s3_conn
+bucket_name: my-company-dbt-docs
+folder_dir: dbt-docs
+
+install_deps: true
+dag_id: dbt_docs_s3
+schedule: "@daily"
+
+profile_mapping_cls: cosmos.profiles.postgres.user_pass.PostgresUserPasswordProfileMapping
+profile_args:
+  schema: public

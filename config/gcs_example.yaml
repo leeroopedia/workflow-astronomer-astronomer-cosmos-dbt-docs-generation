@@ -1,0 +1,20 @@
+# Google Cloud Storage Documentation Upload Configuration
+#
+# Example configuration for uploading dbt docs to GCS.
+
+dbt_project_dir: /usr/local/airflow/dbt/jaffle_shop
+profile_name: default
+target_name: dev
+conn_id: bigquery_default
+
+cloud_provider: gcs
+storage_conn_id: google_cloud_default
+bucket_name: my-company-dbt-docs
+folder_dir: dbt-docs
+
+install_deps: true
+dag_id: dbt_docs_gcs
+schedule: "@daily"
+
+profile_args:
+  dataset: my_dataset

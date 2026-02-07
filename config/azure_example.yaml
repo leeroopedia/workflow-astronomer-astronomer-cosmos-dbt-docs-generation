@@ -1,0 +1,20 @@
+# Azure Blob Storage Documentation Upload Configuration
+#
+# Example configuration for uploading dbt docs to Azure Blob Storage.
+
+dbt_project_dir: /usr/local/airflow/dbt/jaffle_shop
+profile_name: default
+target_name: dev
+conn_id: mssql_default
+
+cloud_provider: azure
+storage_conn_id: wasb_default
+bucket_name: dbt-docs-container
+folder_dir: dbt-docs
+
+install_deps: true
+dag_id: dbt_docs_azure
+schedule: "@daily"
+
+profile_args:
+  schema: dbo

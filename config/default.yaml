@@ -1,0 +1,43 @@
+# dbt Docs Generation Workflow Configuration
+#
+# This file configures the dbt documentation generation and cloud storage
+# upload pipeline. All values can be overridden with environment variables
+# using the DBT_DOCS_ prefix (e.g., DBT_DOCS_CLOUD_PROVIDER=gcs).
+
+# Path to the dbt project directory on the Airflow worker
+dbt_project_dir: /usr/local/airflow/dbt/jaffle_shop
+
+# dbt profile configuration
+profile_name: default
+target_name: dev
+
+# Airflow connection ID for the database (used for profile mapping)
+conn_id: postgres_default
+
+# Cloud storage configuration
+# Supported providers: s3, gcs, azure
+cloud_provider: s3
+
+# Airflow connection ID for the cloud storage provider
+storage_conn_id: aws_default
+
+# Target bucket/container name for documentation uploads
+bucket_name: dbt-docs
+
+# Optional subdirectory within the bucket (null for bucket root)
+folder_dir: null
+
+# Whether to run 'dbt deps' before generating docs
+install_deps: true
+
+# Airflow DAG configuration
+dag_id: dbt_docs_generation
+schedule: "@daily"
+
+# Optional: explicit profile mapping class
+# If not set, Cosmos will auto-detect from the Airflow connection type.
+# Example: cosmos.profiles.postgres.user_pass.PostgresUserPasswordProfileMapping
+profile_mapping_cls: null
+
+# Additional arguments passed to the profile mapping
+profile_args: {}
